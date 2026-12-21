@@ -49,8 +49,6 @@ A honeypot imitates a service so that it can record activity. Filebeat forwards 
 4. In the Proxmox node, select **local > ISO Images > Upload**. Upload Ubuntu and Kali.
 5. Under the node's **System > Network**, create a Linux Bridge named `vmbr1`. Enable autostart and leave the bridge ports, IP addresses and gateways blank. Apply the configuration without changing the management bridge `vmbr0`.
 
-![Two virtual bridges in Proxmox](assets/02-private-network-bridge.png)
-
 The lab bridge is an internal virtual switch, not another connection to the home LAN. Check the host configuration below before running any simulated activity:
 
 ```bash
@@ -196,8 +194,6 @@ ping -c 3 10.10.10.30
 ```
 
 You should see the local subnet route, **no IPv4 or IPv6 default route**, and successful internal pings. IPv6 link-local addresses on Ubuntu are normal. Confirm the bridge, device and host routing checks from step 3. The original lab also verified that an external address had no route; a failed external ping alone would not prove isolation.
-
-![Isolation verification](assets/03-isolation-test.png)
 
 **Stop here if isolation is not confirmed.** Keep the lab services off until that is fixed.
 
@@ -403,8 +399,6 @@ sudo systemctl status filebeat --no-pager
 
 Expect config OK, valid TLS and a successful Elasticsearch connection. Ensure the packaged Filebeat service can read the Cowrie log; if you see permission errors, inspect the actual service user and grant only the required log/directory access, not broad permissions.
 
-![Filebeat connectivity validation](assets/06-filebeat-tls-verification.png)
-
 ## 9. Generate and investigate your own test data
 
 From Kali, **only against your own isolated Cowrie VM**:
@@ -415,8 +409,6 @@ ssh -p 2222 root@10.10.10.20
 ```
 
 Confirm the host identity before accepting the fingerprint. Enter a deliberately incorrect fictional password, then the invented password from step 6. In the emulated shell use harmless commands such as `whoami`, `pwd`, `ls -la`, and `exit`. The apparent root prompt is simulated.
-
-![Controlled SSH exercise](assets/05-simulated-ssh-session.png)
 
 On VM 100, as the cowrie user in the honeypot directory, read the local log:
 
@@ -466,8 +458,6 @@ Create the following panels, applying filters to individual panels rather than t
 | Commands | Table, top values of cowrie_command, count; command input filter |
 
 Save the dashboard. The recorded project had 71 events, 12 failed SSH logins and 2 successful SSH logins in its selected time range; your counts will differ.
-
-![Example completed dashboard](assets/08-soc-dashboard.png)
 
 ## 11. Validate an automated detection
 
