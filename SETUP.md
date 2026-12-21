@@ -477,8 +477,6 @@ In **Security > Rules > Detection rules (SIEM)**, create a Threshold rule.
 
 Enable the rule. Generate several manual failed SSH logins on your Cowrie VM with fictional passwords, and confirm Discover actually contains at least five matching events from Kali within the rule's search window. Wait for the scheduled execution and look in Security Alerts or the rule's Execution results. The recorded test produced one alert. A successful scheduled run with zero alerts means the rule ran but did not necessarily find a match; check the time range and fields rather than weakening the configuration.
 
-![Alert-producing rule execution](assets/11-alert-producing-execution.png)
-
 ## 12. Save and operate the lab
 
 - End testing and shut down Kali first.
