@@ -12,10 +12,6 @@ In simple terms, I built a decoy computer service that records activity, a syste
 
 I ran three virtual machines on a single Proxmox host: an Ubuntu server running Cowrie and Filebeat, a Kali Linux workstation for testing, and a second Ubuntu server running Elasticsearch and Kibana.
 
-![My Proxmox host with all three lab VMs.
-
-*My Proxmox host with all three lab VMs.*
-
 Keeping this environment off my home network during testing was a priority. I created a dedicated virtual bridge, vmbr1, with no physical uplink, assigned the VMs static private addresses, and removed their default routes. I used the regular network only when I needed to install packages.
 
 ## Checking isolation before testing
