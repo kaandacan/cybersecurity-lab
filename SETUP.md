@@ -1,5 +1,3 @@
-# Rebuild the Orion cybersecurity lab
-
 This walkthrough recreates the three-VM learning environment demonstrated in the [project article](README.md). It starts with clean operating system installers and takes you from an isolated network to a validated log pipeline, dashboard and detection alert.
 
 **Scope:** Run every exercise only against your own isolated VMs. Do not expose the honeypot, Elasticsearch, Kibana or Proxmox management interface to the internet. Do not use real passwords in the honeypot. The configurations below are examples, not copies of my live secrets or a production deployment.
